@@ -1,0 +1,6 @@
+# The host half only gives the Loader a row; the browser half is discovered
+# through this package's dsh.client declaration and registered as the
+# "overview" entry of the conversation.view slot.
+- insert:
+    - id: session-overview
+      name: dsh-session-overview

@@ -1,0 +1,65 @@
+{
+  "name": "dsh-session-overview",
+  "version": "0.1.0",
+  "description": "A compact, read-only session overview tab for DeepSeek Harness: status, whole-session usage, context occupancy, timing, and the turn timeline.",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "license": "MIT",
+  "author": "WolfeOvO",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/WolfeOvO/dsh-session-overview.git"
+  },
+  "homepage": "https://github.com/WolfeOvO/dsh-session-overview#readme",
+  "bugs": {
+    "url": "https://github.com/WolfeOvO/dsh-session-overview/issues"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "dsh-plugin",
+    "session",
+    "overview",
+    "usage"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "external": [
+        "react"
+      ],
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-ui-session"
+      ]
+    }
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.1.0",
+    "react": "^18.2.0"
+  }
+}
